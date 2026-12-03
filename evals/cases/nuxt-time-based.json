@@ -1,0 +1,16 @@
+{
+  "id": "nuxt-time-based",
+  "framework": "Nuxt",
+  "scaffold": "npx -y nuxi@3 init app --template minimal --packageManager npm --gitInit false --force",
+  "prompt": "Charge readers per minute for the article pages of this Nuxt app with tiun's time-based billing. Use sandbox, snippet ID `s-test-eval`. The home page is free. Add one article page at /articles/[slug] as an example.",
+  "checks": [
+    { "id": "SDK in a client-only plugin", "type": "file-glob", "pattern": "\\.client\\.(ts|js)$" },
+    { "id": "listens to paywall events", "type": "grep-all", "patterns": ["paywallShow", "paywallHide"] },
+    { "id": "access button calls start()", "type": "grep", "pattern": "\\.start\\(\\)" },
+    { "id": "meters each page", "type": "grep", "pattern": "setContent\\(" },
+    { "id": "free page is inactive", "type": "grep", "pattern": "['\"]inactive['\"]" },
+    { "id": "no window.tiun", "type": "not-grep", "pattern": "window\\.tiun\\s*=" },
+    { "id": "no baseUrl", "type": "not-grep", "pattern": "baseUrl" },
+    { "id": "builds", "type": "build" }
+  ]
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: tiun docs
+    url: https://docs.tiun.io
+    about: Guides and SDK reference
+  - name: Account, payouts or pricing
+    url: https://tiun.io
+    about: Contact tiun support at support@tiun.io

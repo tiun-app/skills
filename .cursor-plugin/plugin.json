@@ -13,5 +13,6 @@
   "category": "developer-tools",
   "tags": ["sdk", "payments", "billing", "authentication", "developer-tools"],
   "skills": "./skills/",
+  "commands": "./commands/",
   "mcpServers": "./.mcp.json"
 }

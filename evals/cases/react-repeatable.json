@@ -1,0 +1,15 @@
+{
+  "id": "react-repeatable",
+  "framework": "React (Vite)",
+  "scaffold": "npm create -y vite@7 app -- --template react-ts",
+  "prompt": "Add pay-per-article to this app with tiun. Product `p-test-article` is a repeatable one-time product, and the article slug is the reference ID. Use sandbox, snippet ID `s-test-eval`. Add a small list of two example articles; each one unlocks separately.",
+  "checks": [
+    { "id": "checkout passes referenceId", "type": "grep", "pattern": "checkout\\(\\{[^}]*referenceId" },
+    { "id": "access checked per reference", "type": "grep", "pattern": "checkProductAccess\\([^)]*referenceId" },
+    { "id": "listens to userChange", "type": "grep", "pattern": "on\\(\\s*['\"]userChange" },
+    { "id": "no renewal or trial logic", "type": "not-grep", "pattern": "renew|trialEnd|cancelSubscription" },
+    { "id": "no window.tiun", "type": "not-grep", "pattern": "window\\.tiun\\s*=" },
+    { "id": "no baseUrl", "type": "not-grep", "pattern": "baseUrl" },
+    { "id": "builds", "type": "build" }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Bug report
+description: The skill led an agent to wrong or broken tiun code
+labels: ["bug"]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      placeholder: Claude Code, Cursor, Codex…
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: What you asked the agent.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What the agent did, and what it should have done. Paste errors as text.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "@tiun/sdk 0.12.0, Next.js 16"
+  - type: markdown
+    attributes:
+      value: "Please don't paste API keys, live snippet IDs or customer data."

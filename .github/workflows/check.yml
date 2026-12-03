@@ -1,0 +1,43 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # build-skills.sh stamps each skill with its last commit time.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Repository checks
+        run: node scripts/check.mjs
+
+      - name: Tests for the checks
+        run: node --test scripts/*.test.mjs
+
+      # Same build the publish workflow runs, so a skill that wouldn't publish fails here first.
+      - name: Build skill archives
+        run: ALLOW_DIRTY=1 ./scripts/build-skills.sh dist
+
+      - name: Published archive contains only the skill
+        run: |
+          set -euo pipefail
+          for f in dist/*.tar.gz; do
+            if tar -tzf "$f" | grep -E '(^|/)evals/'; then
+              echo "::error::$(basename "$f") contains files that must not ship"
+              exit 1
+            fi
+          done
