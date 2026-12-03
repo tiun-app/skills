@@ -233,10 +233,8 @@ export function checkManifests(root) {
   }
 
   if (cursor) {
-    for (const field of ['skills', 'commands']) {
-      if (cursor[field] && !isDir(join(root, cursor[field]))) {
-        errors.push(`.cursor-plugin/plugin.json: '${field}' points at missing ${cursor[field]}`);
-      }
+    if (cursor.skills && !isDir(join(root, cursor.skills))) {
+      errors.push(`.cursor-plugin/plugin.json: 'skills' points at missing ${cursor.skills}`);
     }
     if (cursor.mcpServers && !existsSync(join(root, cursor.mcpServers))) {
       errors.push(`.cursor-plugin/plugin.json: 'mcpServers' points at missing ${cursor.mcpServers}`);
@@ -246,14 +244,6 @@ export function checkManifests(root) {
   const url = mcp?.mcpServers?.tiun?.url;
   if (mcp && !url?.startsWith(MCP_URL_PREFIX)) errors.push(`.mcp.json: tiun server must point at ${MCP_URL_PREFIX}`);
 
-  const commandsDir = join(root, 'commands');
-  if (isDir(commandsDir)) {
-    for (const file of readdirSync(commandsDir).filter((f) => f.endsWith('.md'))) {
-      if (!parseFrontmatter(read(join(commandsDir, file))).data?.description) {
-        errors.push(`commands/${file}: no description in frontmatter`);
-      }
-    }
-  }
   return errors;
 }
 

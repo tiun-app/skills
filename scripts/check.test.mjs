@@ -44,10 +44,9 @@ function fixture() {
     'README.md',
     `# Demo\n\n## What the skill covers\n\n| Topic | Reference |\n|---|---|\n| Discovery | [discovery.md](skills/demo/references/discovery.md) |\n| MCP | [mcp.md](skills/demo/references/mcp.md) |\n`,
   );
-  write('commands/doctor.md', `---\ndescription: Run the doctor\n---\n\nRun it.\n`);
   const manifest = { name: 'demo', description: 'Demo plugin', license: 'MIT', homepage: 'https://tiun.io', repository: 'https://github.com/tiun-app/skills', keywords: ['tiun'] };
   write('.claude-plugin/plugin.json', JSON.stringify(manifest));
-  write('.cursor-plugin/plugin.json', JSON.stringify({ ...manifest, skills: './skills/', commands: './commands/', mcpServers: './.mcp.json' }));
+  write('.cursor-plugin/plugin.json', JSON.stringify({ ...manifest, skills: './skills/', mcpServers: './.mcp.json' }));
   write('.claude-plugin/marketplace.json', JSON.stringify({ name: 'demo', plugins: [{ name: 'demo', source: './', keywords: ['tiun'] }] }));
   write('.mcp.json', JSON.stringify({ mcpServers: { tiun: { type: 'http', url: 'https://mcp.tiun.business' } } }));
   return { root, write, read: (rel) => readFileSync(join(root, rel), 'utf8') };
@@ -137,10 +136,6 @@ describe('checkManifests', () => {
     assert.match(checkManifests(fx.root).join('\n'), /must point at/);
   });
 
-  test('flags a command without a description', () => {
-    fx.write('commands/bad.md', 'No frontmatter.\n');
-    assert.match(checkManifests(fx.root).join('\n'), /commands\/bad.md: no description/);
-  });
 });
 
 describe('checkInvariants', () => {

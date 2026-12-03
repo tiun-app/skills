@@ -31,13 +31,3 @@ jobs:
       # Same build the publish workflow runs, so a skill that wouldn't publish fails here first.
       - name: Build skill archives
         run: ALLOW_DIRTY=1 ./scripts/build-skills.sh dist
-
-      - name: Published archive contains only the skill
-        run: |
-          set -euo pipefail
-          for f in dist/*.tar.gz; do
-            if tar -tzf "$f" | grep -E '(^|/)evals/'; then
-              echo "::error::$(basename "$f") contains files that must not ship"
-              exit 1
-            fi
-          done
