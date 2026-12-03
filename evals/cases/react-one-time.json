@@ -8,7 +8,7 @@
     { "id": "access from productAccess or checkProductAccess", "type": "grep", "pattern": "productAccess|checkProductAccess" },
     { "id": "listens to userChange", "type": "grep", "pattern": "on\\(\\s*['\"]userChange" },
     { "id": "cleans up the listener", "type": "grep", "pattern": "destroy\\(\\)|off\\(\\)|unsubscribe" },
-    { "id": "no renewal or trial logic", "type": "not-grep", "pattern": "renew|trialEnd|cancelSubscription" },
+    { "id": "no renewal or trial logic", "type": "not-grep", "pattern": "\\brenew\\w*\\s*\\(|trialEnd|cancelSubscription" },
     { "id": "no window.tiun", "type": "not-grep", "pattern": "window\\.tiun\\s*=" },
     { "id": "no baseUrl", "type": "not-grep", "pattern": "baseUrl" },
     { "id": "builds", "type": "build" }

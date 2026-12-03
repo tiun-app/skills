@@ -15,11 +15,12 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CASES_DIR="$ROOT/evals/cases"
-RESULTS_DIR="$ROOT/evals/results/$(date +%Y-%m-%d-%H%M)"
+command -v claude >/dev/null || { echo "error: the claude CLI is not installed" >&2; exit 1; }
+mkdir -p "$ROOT/evals/results"
+# One folder per run, so runs started in the same minute never mix results.
+RESULTS_DIR="$(mktemp -d "$ROOT/evals/results/$(date +%Y-%m-%d-%H%M)-XXXX")"
 SKILL_DIR="$ROOT/skills/tiun-sdk"
 
-command -v claude >/dev/null || { echo "error: the claude CLI is not installed" >&2; exit 1; }
-mkdir -p "$RESULTS_DIR"
 
 if [ "$#" -gt 0 ]; then ids=("$@"); else ids=(); for f in "$CASES_DIR"/*.json; do ids+=("$(basename "$f" .json)"); done; fi
 
@@ -46,7 +47,8 @@ for id in "${ids[@]}"; do
   (cd "$app" && npm install --no-audit --no-fund >"$work/install.log" 2>&1)
 
   # The skill under test, as a project skill. The MCP is deliberately absent: the prompts are
-  # fully specified, so the skill should skip discovery and use the IDs given.
+  # fully specified, so the skill should skip discovery and use the IDs given. --strict-mcp-config
+  # below keeps the maintainer's own MCP servers (a real tiun account) out of the run.
   mkdir -p "$app/.claude/skills"
   cp -R "$SKILL_DIR" "$app/.claude/skills/tiun-sdk"
 
@@ -56,6 +58,7 @@ for id in "${ids[@]}"; do
   # personal CLAUDE.md rules like "ask before editing", which the CLI loads from ~/.claude.
   if ! (cd "$app" && claude -p "$(field "$case_file" prompt)$HEADLESS_SUFFIX" \
       ${MODEL:+--model "$MODEL"} \
+      --strict-mcp-config \
       --permission-mode acceptEdits \
       --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm install:*),Bash(npm i:*)" \
       >"$work/claude.log" 2>&1); then

@@ -31,7 +31,7 @@ Find every `tiun.init(...)` (web) or `TiunConfig` (React Native) and the product
 
 | Check | OK when | Fix |
 |---|---|---|
-| Client only | `init` runs in the browser: `'use client'`, `*.client.ts`, `useEffect`, `onMounted` | Move it into a client-only component or plugin (Rule 1) |
+| Client only | `init` runs in the browser: inside `useEffect` / `onMounted` / `onMount`, or in a `*.client.ts` plugin. `'use client'` alone isn't enough: Next.js still renders client components on the server | Move the call into a mount hook or a client-only plugin (Rule 1) |
 | Listener order | `tiun.on('userChange' \| 'paywallShow' \| 'paywallHide', ...)` is registered before or synchronously after `init` | Register the listener first |
 | No forbidden config | No `baseUrl` in `init`, no `window.tiun = ...`, `language` is `en`, `de` or `fr` | Remove them (Rules 14, 20, 15) |
 
@@ -47,7 +47,7 @@ Find every `tiun.init(...)` (web) or `TiunConfig` (React Native) and the product
 
 | Check | OK when | Fix |
 |---|---|---|
-| Server check | The backend calls `POST /live_api/s2s/v2/users/verification` with `X-TIUN-API-KEY` before returning paid data, and fails closed | See [server-verification.md](server-verification.md) |
+| Server check | Before returning paid data, the backend checks with tiun using `X-TIUN-API-KEY` and fails closed: `POST /live_api/s2s/v2/users/verification` for signed-in users, or `PATCH /live_api/s2s/v1/sessions/{sessionId}/status` for time-based sessions | See [server-verification.md](server-verification.md) |
 | Key stays server-side | `TIUN_API_KEY` has no public prefix and never reaches the browser | Move it to server-only config |
 | Webhooks | Handlers confirm state with an S2S call before acting, and reply 2xx | See [webhooks.md](webhooks.md) |
 

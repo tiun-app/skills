@@ -8,11 +8,12 @@
 
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', '.nuxt', '.output', 'dist', 'build', '.agents', '.claude']);
 // Source files, plus the env files a bundler actually loads (not .env.example, Rule 17).
-const SOURCE = /\.(ts|tsx|js|jsx|mjs|cjs|vue|svelte|astro)$|^\.env(\.local|\.development)?$/;
+const SOURCE = /\.(ts|tsx|js|jsx|mjs|cjs|vue|svelte|astro)$|^\.env(\.(development|production))?(\.local)?$/;
 
 export function sourceFiles(dir) {
   const files = [];
@@ -52,9 +53,13 @@ export function grade(spec, appDir, { skipBuild = false } = {}) {
     'init-client-only': () => {
       const inits = files.filter((f) => /\btiun\.init\(/.test(f.text));
       if (inits.length === 0) return { ok: false, detail: 'tiun.init() not found' };
-      const server = inits.filter(
-        (f) => !/^\s*['"]use client['"]/m.test(f.text) && !/\.client\./.test(f.rel) && !/useEffect|onMounted|onMount\(/.test(f.text),
-      );
+      // 'use client' alone doesn't count: Next.js still renders client components on the server.
+      // The call must sit in a *.client.* file, or come after a mount hook in its file.
+      const hookBeforeInit = (text) => {
+        const hook = text.search(/\b(useEffect|onMounted|onMount)\(/);
+        return hook !== -1 && hook < text.search(/\btiun\.init\(/);
+      };
+      const server = inits.filter((f) => !/\.client\./.test(f.rel) && !hookBeforeInit(f.text));
       return server.length ? { ok: false, detail: `may run on the server: ${server.map((f) => f.rel).join(', ')}` } : { ok: true };
     },
     build: () => {
@@ -78,7 +83,7 @@ export function grade(spec, appDir, { skipBuild = false } = {}) {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [casePath, appDir, ...rest] = process.argv.slice(2);
   if (!casePath || !appDir) {
     console.error('usage: node evals/check-case.mjs <case.json> <app-dir> [--skip-build] [--json <out.json>]');
