@@ -76,7 +76,6 @@ When the MCP is present, ground questions in inventory ("you have a sandbox time
 | Trusted backend authorization | [references/server-verification.md](references/server-verification.md) |
 | Webhooks (unsigned ID events; confirm with the S2S API) | [references/webhooks.md](references/webhooks.md) |
 | Framework wiring (any stack) + lifecycle matrix | [references/frameworks.md](references/frameworks.md) |
-| Verify a finished integration, or "it doesn't work" | [references/doctor.md](references/doctor.md) |
 | "Overlay not appearing", SSR errors, sandbox mismatch, broken overlay injections | [references/troubleshooting.md](references/troubleshooting.md) |
 | React Native: install, return deep link, `TiunProvider`, hooks, `host`, device testing | [references/react-native.md](references/react-native.md) |
 
@@ -142,7 +141,6 @@ Full per-mode walkthroughs in [references/subscriptions.md](references/subscript
 - User asks for light mode, dark mode, or a theme that follows the OS on the hosted overlay → `appearance: 'light' | 'dark' | 'auto'` (default `'light'`) on `tiun.init` or React Native `TiunProvider`. On the web SDK, `tiun.setAppearance(appearance)` switches the theme without a reload and is safe before ready.
 - User asks to restyle the overlay, relabel its fields, or add help text / a note / a tooltip inside checkout or login → not supported. The overlay's internals are off limits (Rule 5); put the copy on their own page next to the trigger, and route branding requests to support@tiun.io.
 - User is wiring purchase, sign-in, or sign-out actions → match each to its purpose: purchases open `tiun.checkout({ productId })`, account entry opens `tiun.login()`, sign-out calls `tiun.logout()`. Keep the app's existing journey (Rule 18).
-- You just finished an integration, or the user says "verify my setup" / "it doesn't work" → run [references/doctor.md](references/doctor.md) and report each check.
 - Errors like "overlay doesn't appear", "methods called before ready" → troubleshooting.
 - Project is React Native, or user mentions `@tiun/react-native-sdk`, `TiunProvider`, `useTiun`, "iOS/Android app", "deep link", "returnUrl", "checkout doesn't come back to the app" → [references/react-native.md](references/react-native.md). Not the WebView section of frameworks.md, and not `@tiun/sdk`.
 - User wants time-based billing in a React Native app → not supported by the React Native SDK; say so and point at support@tiun.io.

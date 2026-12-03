@@ -52,11 +52,6 @@ https://github.com/user-attachments/assets/a542d318-fd21-4d01-8379-fb2f3f051228
 | `Keep my users table in sync with tiun` | Webhook handler that confirms each event with a server-to-server call |
 | `Add tiun login and a subscription to my React Native app` | `@tiun/react-native-sdk`, `TiunProvider` and the checkout return link |
 | `Create a $9/month Pro plan in sandbox` | Creates the product through the MCP after you confirm it |
-| `Verify my tiun setup` or `/tiun-sdk:doctor` | Checks for environment mismatches and common mistakes, and proposes fixes |
-| `/tiun-sdk:go-live` | Walks the switch from sandbox to live |
-| `/tiun-sdk:test-checkout` | Explains how to test checkout in sandbox |
-
-Slash commands are available when the skill is installed as a Claude Code or Cursor plugin.
 
 ## How it works
 
@@ -69,7 +64,7 @@ Before writing code, the skill runs a short discovery step: platform, pricing mo
 The quick start covers most agents. Other ways:
 
 <details>
-<summary><strong>Claude Code plugin</strong> (skill, MCP and slash commands)</summary>
+<summary><strong>Claude Code plugin</strong> (skill and MCP)</summary>
 
 ```
 /plugin marketplace add tiun-app/skills
@@ -83,7 +78,7 @@ The plugin wires up the MCP server through this repo's [`.mcp.json`](.mcp.json).
 <details>
 <summary><strong>Cursor plugin</strong></summary>
 
-Install as a [plugin](https://cursor.com/docs/plugins) from this repository. The manifest at [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) registers the skill, the slash commands and the MCP server.
+Install as a [plugin](https://cursor.com/docs/plugins) from this repository. The manifest at [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) registers the skill and the MCP server.
 
 Or add the skill as a rule: **Settings > Rules > Add Rule > Remote Rule (Github)** with `tiun-app/skills`.
 
@@ -153,19 +148,10 @@ One skill, `tiun-sdk`, with a reference file per topic. The agent loads only wha
 | Server-side verification | [server-verification.md](skills/tiun-sdk/references/server-verification.md) |
 | Webhooks | [webhooks.md](skills/tiun-sdk/references/webhooks.md) |
 | Framework wiring: React, Next.js, Vue, Nuxt, Svelte, Solid, Astro, Angular, WebViews | [frameworks.md](skills/tiun-sdk/references/frameworks.md) |
-| Verifying an integration | [doctor.md](skills/tiun-sdk/references/doctor.md) |
 | Troubleshooting | [troubleshooting.md](skills/tiun-sdk/references/troubleshooting.md) |
 | React Native | [react-native.md](skills/tiun-sdk/references/react-native.md) |
 
 The skill triggers on imports of `@tiun/sdk` or `@tiun/react-native-sdk`, calls like `tiun.init` or `tiun.checkout`, and questions about tiun products, access checks and payments.
-
-## Eval results
-
-Every release is tested on fresh apps: an agent gets a real prompt with this skill, and [`evals/`](evals) grades the code it writes (client-only init, checkout for purchases, server verification, no API key in client code, and a passing build).
-
-<!-- Paste the summary table from evals/run.sh here after each release. -->
-
-Not run yet for this version.
 
 ## Updating
 
@@ -181,8 +167,6 @@ Plugin installs update from this repo. See [CHANGELOG.md](CHANGELOG.md) for what
 
 ```
 skills/tiun-sdk/   the published skill: SKILL.md and references/
-commands/          slash commands for the Claude Code and Cursor plugins
-evals/             test cases and runner (not published)
 scripts/           checks, build and publish scripts
 ```
 

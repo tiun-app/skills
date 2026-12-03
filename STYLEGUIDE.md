@@ -6,7 +6,6 @@ The reader is a coding agent in the middle of a task. It needs to know what to d
 
 - **SKILL.md** has, in order: what tiun is, Step 0 discovery, the routing table ("When to do what"), numbered load-bearing rules, one minimal example, and decision cues.
 - **References** each cover one topic. Start with when to use the file, then the flow, then code, then "Common mistakes".
-- **Commands** are a few lines that say which reference to follow. They never repeat its content.
 
 ## Patterns that work
 

@@ -26,5 +26,3 @@ pnpm-debug.log*
 # ignore dist (created by script/build-skills.sh)
 dist/
 
-# Eval runs (evals/run.sh)
-evals/results/
