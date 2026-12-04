@@ -36,8 +36,6 @@ The skill asks which pricing model you want, reads your products, and wires up c
 
 <!-- When tiun.io/SKILL.md is hosted, add the no-install prompt here: "Add tiun to my app: tiun.io/SKILL.md" -->
 
-https://github.com/user-attachments/assets/a542d318-fd21-4d01-8379-fb2f3f051228
-
 ## What you can ask for
 
 | Ask | What the skill does |
