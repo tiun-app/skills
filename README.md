@@ -76,11 +76,9 @@ The plugin wires up the MCP server through this repo's [`.mcp.json`](.mcp.json).
 </details>
 
 <details>
-<summary><strong>Cursor plugin</strong></summary>
+<summary><strong>Cursor</strong></summary>
 
-Install as a [plugin](https://cursor.com/docs/plugins) from this repository. The manifest at [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) registers the skill and the MCP server.
-
-Or add the skill as a rule: **Settings > Rules > Add Rule > Remote Rule (Github)** with `tiun-app/skills`.
+Add the skill as a rule: **Settings > Rules > Add Rule > Remote Rule (Github)** with `tiun-app/skills`.
 
 </details>
 
@@ -127,7 +125,7 @@ The tiun MCP server gives your agent access to your account during integration: 
 ```
 
 - **Claude Code:** the plugin adds it. To add it by hand: `claude mcp add tiun https://mcp.tiun.business --transport http`
-- **Cursor:** the plugin adds it. Or Settings → MCP → Add new MCP server, and paste the JSON above.
+- **Cursor:** Settings → MCP → Add new MCP server, and paste the JSON above.
 - **Codex, Gemini CLI and others:** paste the JSON above into the client's MCP config file.
 
 ## What the skill covers

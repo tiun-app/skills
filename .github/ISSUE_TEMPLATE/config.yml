@@ -4,5 +4,5 @@ contact_links:
     url: https://docs.tiun.io
     about: Guides and SDK reference
   - name: Account, payouts or pricing
-    url: https://tiun.io
-    about: Contact tiun support at support@tiun.io
+    url: mailto:support@tiun.io
+    about: Email tiun support at support@tiun.io
