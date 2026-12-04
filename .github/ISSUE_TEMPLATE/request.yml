@@ -1,0 +1,33 @@
+name: Request a framework or flow
+description: Ask the skill to cover a framework, platform or pricing flow it doesn't handle well yet
+title: "Request: "
+labels: ["request"]
+body:
+  - type: input
+    id: framework
+    attributes:
+      label: Framework or platform
+      placeholder: SvelteKit, Astro, Remix, Expo, Laravel…
+    validations:
+      required: true
+  - type: dropdown
+    id: flow
+    attributes:
+      label: Pricing flow
+      options:
+        - Subscription
+        - One-time purchase
+        - Repeat purchases (per order, booking or article)
+        - Pay per minute (time-based)
+        - Webhooks or server-side checks
+        - Not sure yet
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What are you building, and what did the agent get wrong?
+      description: A sentence or two. If an agent produced broken code, paste the prompt you used.
+  - type: markdown
+    attributes:
+      value: "Please don't paste API keys or customer data."
