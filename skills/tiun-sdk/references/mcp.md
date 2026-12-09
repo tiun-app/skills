@@ -8,6 +8,8 @@ The tiun MCP server (`https://mcp.tiun.business/`) gives agents access to the us
 
 **Read the account.** Which providers the user has. The same `providerId` appears once per environment, and each row has that environment's snippet ID and product catalog (every product's ID, pricing type and price). And the tax categories a product can be filed under, with guidance for choosing between them.
 
+**Read analytics.** Payments, revenue, time-based sessions, and customers. Read-only. Results are in UTC.
+
 **Create and edit products.** One-time and subscription products can be created and edited, so a missing product doesn't have to interrupt the integration. Editing covers name and pricing, and for a one-time product repeatability and expiry. Time-based products are read-only here — they are created and edited in the dashboard.
 
 The exact call signatures live in the MCP itself; read them there rather than assuming a shape. What the MCP cannot tell you is when *not* to call it, so:
@@ -155,6 +157,8 @@ Needs Node installed; it opens a browser window to authenticate on first connect
 The user is prompted to authenticate against `my.tiun.business` if they haven't already. Subsequent calls reuse the session.
 
 When the user connects and authorizes the tiun MCP, they choose which providers the connection can access. Reading the account uses the Viewer role. Creating and editing products uses the Admin role. If the provider they want is missing from `get_providers`, or a call says that provider was not selected, tell them to reconnect the tiun MCP and select it: "Please reconnect the tiun MCP and select the <name> provider so I can access it."
+
+Analytics uses the optional `mcp:analytics.read` scope, shown on the consent screen as "See your business analytics". If the user didn't allow it, tell them to reconnect the tiun MCP and add it.
 
 ## What to do if MCP is absent and the user declines to install
 
