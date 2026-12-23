@@ -6,7 +6,7 @@ Upstream documentation: [docs.tiun.io](https://docs.tiun.io) (LLM-friendly bundl
 
 ## What tiun provides
 
-- **Authentication.** Email + one-time passcode (OTP). Returning subscribers can receive OTPs via SMS to a registered phone number. No passwords.
+- **Authentication.** Email + one-time passcode (OTP), sent to that email. No passwords and no phone number.
 - **Subscription billing.** Recurring charges on a repeating interval, set as a count plus a unit — daily, weekly, monthly, or yearly, or any multiple of those ("every 3 months"). Optionally preceded by a trial. Suited for SaaS and memberships.
 - **One-time purchases.** A single fixed fee, with no interval, trial, renewal, or cancellation. Access is permanent by default, and each customer buys the product once — lifetime access, a course, a report. **Limited access** ends that access after a set time. **Repeat purchases** charges the price again, once per `referenceId` (articles, bookings, tickets). See [one-time.md](one-time.md).
 - **Time-based billing.** Per-session, anonymous metering — users pay for time spent with paid content (e.g. EUR 0.22 per minute) up to a configured monthly cap.
@@ -49,6 +49,15 @@ You select an environment by setting (or omitting) `sandbox: true` in `tiun.init
 - **Time-based** — anonymous per-session billing, no account required. Entry point: `tiun.start()` + `paywallShow` / `paywallHide` events. See [time-based.md](time-based.md).
 
 A single tiun account can offer any combination at once. `user.productAccess[]` mixes subscription and one-time entitlements freely — the array itself does not distinguish them, so gate on the specific product ID you care about.
+
+## Checkout links
+
+A **checkout link** is a shareable URL that sells one subscription or one-time product on a page hosted by tiun, with no site, SDK or code. The user creates it in the dashboard under **Checkout → Checkout links**, or you create it through the MCP. See [mcp.md](mcp.md#checkout-links) for which products qualify and the rules for creating one.
+
+The buyer gets access to the product, the same as with `tiun.checkout()`. The user can deliver it in two ways:
+
+- **A site or app with tiun:** the buyer logs in there with the email they used at checkout, and `user.productAccess` includes the product ID.
+- **A backend:** handle the `product_access.add` webhook, confirm the access with a server-to-server call, then deliver. See [webhooks.md](webhooks.md).
 
 ## Hosted UI is a black box
 

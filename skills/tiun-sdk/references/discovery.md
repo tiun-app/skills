@@ -14,7 +14,7 @@ React Native changes discovery in three places:
 
 ## 0a. MCP availability
 
-The tiun MCP server (`https://mcp.tiun.business/`) gives you live access to the user's dashboard: their providers and snippet IDs, the product catalog for either environment, and the ability to create and edit one-time and subscription products. Detect it by checking whether it is connected in your session. See [mcp.md](mcp.md) for what it can do, the rules that govern writing to a real account, and how to read a product's pricing type.
+The tiun MCP server (`https://mcp.tiun.business/`) gives you live access to the user's dashboard: their providers and snippet IDs, the product catalog for either environment, and the ability to create and edit one-time and subscription products and checkout links. Detect it by checking whether it is connected in your session. See [mcp.md](mcp.md) for what it can do, the rules that govern writing to a real account, and how to read a product's pricing type.
 
 - **Present and authed** → use it to enumerate inventory in 0c.
 - **Present but unauthed** → prompt auth once; if declined, proceed in manual mode.
@@ -30,6 +30,7 @@ Subscription, one-time purchase, time-based, or a combination? Map user language
 | "buy once", "pay once", "one-time", "lifetime", "lifetime deal", "single payment", "unlock forever", "fixed fee", "perpetual license", "no subscription" | One-time (permanent, once per customer) |
 | "buy again", "ticket", "booking", "pay per article", "reference ID", "repeat purchases" | One-time, **repeatable** — see [one-time.md](one-time.md) |
 | "expires after", "N-day pass", "limited access" on a purchase that does not renew | One-time, **limited access** |
+| "payment link", "checkout link", "sell without a website", "no code" | No integration: a **checkout link**. Confirm the provider, environment and product, and skip 0d — see [mcp.md](mcp.md#checkout-links) |
 | "article paywall", "watch then pay", "session", "no account", "first N seconds free", "donation prompt" | Time-based |
 | "videos/articles behind a paywall", "premium content" (ambiguous) | **Ask** — don't guess |
 | Nothing about access model | **Ask** — don't guess |

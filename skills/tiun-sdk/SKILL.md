@@ -1,8 +1,8 @@
 ---
 name: tiun-sdk
-description: Use when integrating or debugging tiun — the web SDK (@tiun/sdk) or the React Native SDK (@tiun/react-native-sdk) — for authentication, subscription billing, one-time purchases (including repeatable purchases and limited access), webhooks, and time-based paywalls. Triggers on imports of `@tiun/sdk` or `@tiun/react-native-sdk`, calls like `tiun.init`, `tiun.checkout`, `tiun.login`, `tiun.start`, `tiun.listProducts`, `tiun.getProduct`, `tiun.listProductAccess`, `tiun.checkProductAccess`, `TiunProvider`, `useTiun`, `useTiunEvent`, or questions about tiun products, product catalogs, pricing, entitlements, access checks, one-time purchases, lifetime access, referenceId, repeat purchases, limited access, webhooks, fixed fees, time-based sessions, checkout return deep links, or server-side verification.
+description: Use when integrating or debugging tiun — the web SDK (@tiun/sdk) or the React Native SDK (@tiun/react-native-sdk) — for authentication, subscription billing, one-time purchases (including repeatable purchases and limited access), hosted checkout links, webhooks, and time-based paywalls. Triggers on imports of `@tiun/sdk` or `@tiun/react-native-sdk`, calls like `tiun.init`, `tiun.checkout`, `tiun.login`, `tiun.start`, `tiun.listProducts`, `tiun.getProduct`, `tiun.listProductAccess`, `tiun.checkProductAccess`, `TiunProvider`, `useTiun`, `useTiunEvent`, or questions about tiun products, product catalogs, pricing, entitlements, access checks, one-time purchases, lifetime access, referenceId, repeat purchases, limited access, checkout links, payment links, webhooks, fixed fees, time-based sessions, checkout return deep links, or server-side verification.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # tiun SDK skill
@@ -26,6 +26,8 @@ tiun runs **live and sandbox as two independent parallel environments**. The SDK
 **React Native is a separate SDK.** `@tiun/react-native-sdk` uses `<TiunProvider>` + `useTiun()` / `useTiunEvent()`, selects the environment with `host` (no `sandbox` flag), needs a `returnUrl` deep link, and covers subscriptions and one-time purchases only. Everything about it is in [references/react-native.md](references/react-native.md). The `tiun.*` code, Minimal working example, and per-framework wiring below are **web-only** — never generate them in a React Native app.
 
 ## Step 0 — Discovery before code
+
+**Only a link to share?** If the user wants to sell without a site, app or code, use a checkout link: skip the integration questions and generate no SDK code. See [references/mcp.md](references/mcp.md#checkout-links).
 
 **Platform first.** Check the project before asking anything: a `react-native` dependency in `package.json` (or `ios/` + `android/` folders) means React Native → follow [references/react-native.md](references/react-native.md) alongside this discovery; otherwise it's the web SDK. In React Native, time-based is not available — if the user asks for it, say so in 0b.
 
@@ -65,7 +67,7 @@ When the MCP is present, ground questions in inventory ("you have a sandbox time
 | Task | Route to |
 |---|---|
 | Discovery, scoping, MCP detection, mode selection | [references/discovery.md](references/discovery.md) |
-| MCP installation per client, detection, auth | [references/mcp.md](references/mcp.md) |
+| MCP installation per client, detection, auth, checkout links | [references/mcp.md](references/mcp.md) |
 | What tiun is, supported platforms, product model, hosted-UI boundaries | [references/overview.md](references/overview.md) |
 | Install / init / config / per-host env injection | [references/installation.md](references/installation.md) |
 | Method or property lookup | [references/api-reference.md](references/api-reference.md) |
@@ -129,6 +131,7 @@ Full per-mode walkthroughs in [references/subscriptions.md](references/subscript
 - User says "buy once", "pay once", "one-time", "lifetime", "lifetime deal", "single payment", "unlock forever", "fixed fee", "perpetual license", "no subscription" → **one-time flow** (permanent, once per customer, unless they also want an end date or repeat purchases). Route to one-time.md.
 - User says "buy again", "ticket", "booking", "pay per article", "reference ID", "repeat purchases" → **repeatable one-time**. Pass `referenceId` at checkout (`@tiun/sdk` 0.11.0+ or `@tiun/react-native-sdk` 0.4.0+) and check that reference with `tiun.checkProductAccess(productId, { referenceId })` (`@tiun/sdk` 0.12.0+), or on the server when there's a backend. Route to one-time.md.
 - User says "access for N days", "pass expires", "limited access" on a one-time product → **one-time with limited access**. The product ID leaves `productAccess` at the end date. Nothing renews. Route to one-time.md.
+- User says "payment link", "checkout link", "sell without a website", "no code", "a link I can share" → **checkout link**, not an integration. Subscriptions and one-time products only, without Repeat purchases or Limited access. See [references/mcp.md](references/mcp.md#checkout-links).
 - User says "webhook", "user.create", "product_access.add", "product_access.remove" → [references/webhooks.md](references/webhooks.md).
 - User says "article paywall", "watch a video then pay", "session", "no account needed", "donation prompt", "first N seconds free" → **time-based flow**. Route to time-based.md.
 - User says "videos behind a paywall", "premium content" (ambiguous) → **ask** which mode. Don't guess.

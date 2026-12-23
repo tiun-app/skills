@@ -50,6 +50,7 @@ The skill asks which pricing model you want, reads your products, and wires up c
 | `Keep my users table in sync with tiun` | Webhook handler that confirms each event with a server-to-server call |
 | `Add tiun login and a subscription to my React Native app` | `@tiun/react-native-sdk`, `TiunProvider` and the checkout return link |
 | `Create a $9/month Pro plan in sandbox` | Creates the product through the MCP after you confirm it |
+| `Create a checkout link for my Pro plan in sandbox` | Creates a shareable link to a hosted checkout page through the MCP. No integration needed |
 
 ## How it works
 
@@ -109,7 +110,7 @@ Clone this repo and copy `skills/tiun-sdk/` into your agent's skills folder:
 
 ## MCP server
 
-The tiun MCP server gives your agent access to your account during integration: providers, snippet IDs and products for sandbox and live, and creating or editing one-time and subscription products. It signs you in to `my.tiun.business` on first use, and you choose which providers it can see.
+The tiun MCP server gives your agent access to your account during integration: providers, snippet IDs and products for sandbox and live, and creating or editing one-time and subscription products and checkout links. It can also answer questions about your payments, revenue, time-based sessions and customers, read-only. It signs you in to `my.tiun.business` on first use, and you choose which providers it can access and whether it can see your analytics.
 
 ```json
 {
@@ -133,7 +134,7 @@ One skill, `tiun-sdk`, with a reference file per topic. The agent loads only wha
 | Topic | Reference |
 |---|---|
 | Discovery and scoping | [discovery.md](skills/tiun-sdk/references/discovery.md) |
-| MCP install, auth, and the rules for writing to your account | [mcp.md](skills/tiun-sdk/references/mcp.md) |
+| MCP install, auth, checkout links, and the rules for writing to your account | [mcp.md](skills/tiun-sdk/references/mcp.md) |
 | What tiun is, platforms, product model, hosted UI | [overview.md](skills/tiun-sdk/references/overview.md) |
 | Install, init, environments, config per host | [installation.md](skills/tiun-sdk/references/installation.md) |
 | Methods and properties | [api-reference.md](skills/tiun-sdk/references/api-reference.md) |
