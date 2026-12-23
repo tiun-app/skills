@@ -12,18 +12,18 @@ The tiun MCP server (`https://mcp.tiun.business/`) gives agents access to the us
 
 **Create and edit products.** One-time and subscription products can be created and edited, so a missing product doesn't have to interrupt the integration. Editing covers name and pricing, and for a one-time product repeatability and expiry. Time-based products are read-only here — they are created and edited in the dashboard.
 
-**Read, create and edit checkout links.** A checkout link sells one product on a page hosted by tiun, with no integration. The MCP lists links, reads one with its description and cover image URL, creates a link for a product, and changes a link's description. Cover images and archiving are dashboard-only. See [Checkout links](#checkout-links).
+**Read, create and edit checkout links.** A checkout link sells one product on a page hosted by tiun, with no integration. The MCP lists links, reads one with its description and cover image URL, creates a link for a product, changes a link's description, and adds, replaces or removes its cover image. Archiving is dashboard-only. See [Checkout links](#checkout-links).
 
 The exact call signatures live in the MCP itself; read them there rather than assuming a shape. What the MCP cannot tell you is when *not* to call it, so:
 
 **Writes land in a real account, and the account is the user's, not yours.**
 
-- Confirm the exact change with the user — name, price, interval, tax category, environment — and get an explicit yes before writing. Every time, not once per session. For a one-time product there is no interval; also confirm whether **Repeat purchases** and **Limited access** should be on (see below).
-- Default to sandbox. Writing to live is a deliberate choice the user makes out loud.
+- For a product, confirm the exact change with the user — name, price, interval, tax category, environment — and get an explicit yes before writing. Every time, not once per session. For a one-time product there is no interval; also confirm whether **Repeat purchases** and **Limited access** should be on (see below).
+- Default to sandbox for product writes. Writing a product to live is a deliberate choice the user makes out loud. Checkout links default to live; see [Checkout links](#checkout-links).
 - Never invent a price, name or interval. Take them from the user or from explicit values already in the project, and ask when you have neither.
 - Pricing type is fixed at creation. Nothing converts a one-time product into a subscription or back — an edit aimed at the wrong type is refused, not converted.
 - There is no idempotency key: creating twice creates two products. Check the catalog for an existing match first.
-- Nothing can be deleted, archived or deactivated through the MCP. A write cannot be undone from here.
+- No product or checkout link can be deleted, archived or deactivated through the MCP. A product write cannot be undone from here.
 
 **A tax category is required on creation, has no default, and can never be changed.** Take it from the account's own list rather than guessing — it determines how the product is taxed. That list is closed: if the product genuinely fits none of the categories, do **not** pick the nearest one. Abandon the create and send the user to `https://my.tiun.business` → new product → **Product type** → "Not on the list? Tell us what you sell" to describe it; tiun reviews it and gets back to them. Creating a product under an approximate category is worse than not creating it: the only remedy is archiving it in the dashboard and creating a replacement, and archiving is one-way — there is no restore or re-activate.
 
@@ -76,12 +76,18 @@ On update, the access settings are replaced, so pass the current repeat and expi
 
 Use a checkout link when the user wants a URL to share instead of an integration. Do not generate SDK code for it. To sell inside their own site or app, use `tiun.checkout()`.
 
+Create links in **live** by default, since a link is meant to be shared. Use sandbox only when the user explicitly asks to test, and don't mention sandbox otherwise. Keep the link's environment for follow-ups.
+
 1. **Check the product.** Create a link only when `supportsCheckoutLinks` is true in `get_products`. Time-based products and one-time products with **Repeat purchases** or **Limited access** don't support links. Offer an integration for those.
 2. **Reuse an existing link.** A product has one active link at a time. If `hasCheckoutLink` is true, find the link by `productId` with `isArchived: false` and give the user its `url`.
-3. **Confirm before writing.** Show the product, the environment and the exact description, and get an explicit yes. Default to sandbox. Sandbox and live links are separate.
+3. **Confirm once, then create.** Confirm the provider, product and any description in one short question, then create the link and share its URL. A description and a cover are optional, so don't hold the link back to ask for them.
 4. **Read before you edit.** Updating a description replaces the whole text. Read the current one first, and show the current and proposed text. The product and URL never change.
 
-After creating a link, give the user its URL. For a cover image or to archive a link, send them to **Checkout → Checkout links** in the dashboard. Archiving can't be undone, and archiving a product also archives its link.
+After sharing the URL, offer a cover in passing: "If you'd like a cover, send me an image here and I'll add it."
+
+**Cover images.** Add or replace a cover with `create_checkout_link_cover_upload`. An image the user sends for the cover is their approval, so add it without asking again. Ask only when the image, the link, or whether to replace an existing cover is unclear. The tool's own instructions cover the file requirements and the upload. Remove a cover with `remove_checkout_link_cover` only when the user asks, after one short "Remove the cover?". Never suggest removing one.
+
+To archive a link, send the user to **Checkout → Checkout links** in the dashboard. Archiving can't be undone, and archiving a product also archives its link.
 
 A purchase through a link grants access to the product, the same as `tiun.checkout()`. If the user asks how to deliver what they sold, see [overview.md](overview.md#checkout-links).
 

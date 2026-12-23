@@ -6,7 +6,7 @@ Versions of the `tiun-sdk` skill. The version lives in `metadata.version` in [`s
 
 Covers `@tiun/sdk` 0.12.0 and `@tiun/react-native-sdk` 0.5.0.
 
-- **Checkout links:** when to use a hosted link instead of an integration, the rules for creating and editing one through the MCP, and how to deliver what was sold.
+- **Checkout links:** when to use a hosted link instead of an integration, the rules for creating and editing one through the MCP, and how to deliver what was sold. Links default to live, with sandbox only when the user asks to test. Cover images can be added, replaced and removed through the MCP.
 - **Email-only login:** the one-time code is always sent to the user's email. SMS is gone, and checkout signs in new and returning customers the same way.
 
 ## 1.1.0
