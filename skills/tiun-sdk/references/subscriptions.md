@@ -26,7 +26,7 @@ If you arrived here without first doing Step 0 in [../SKILL.md](../SKILL.md), go
    });
    ```
 
-5. Wire the app's sign-in action to `tiun.login()` and its sign-out action to `tiun.logout()`. Returning users need a way into their account that doesn't start a purchase; where it sits is a design decision. OTP is sent to their registered email (and SMS if configured).
+5. Wire the app's sign-in action to `tiun.login()` and its sign-out action to `tiun.logout()`. Returning users need a way into their account that doesn't start a purchase; where it sits is a design decision. The one-time code is sent to their email.
 
 ## Choosing checkout or login
 
@@ -38,7 +38,7 @@ Use authentication for account entry and checkout for purchases:
 
 Choose by the action's purpose, not its label. "Get started" on a plan card is a purchase; "Get started" on the front door of an app that needs an account is account entry. The surrounding experience decides.
 
-**Why a purchase can open checkout directly.** Checkout handles the customer's account state within its own flow. A new customer proceeds through it, and so can a returning one. If someone enters an email that already has the purchase, checkout shows its already-purchased experience, and a past purchaser can choose the sign-in option inside checkout without entering their email first. There is nothing to orchestrate around it — don't rebuild existing-purchase messaging, identity checks, or returning-customer routing on your own page.
+**Why a purchase can open checkout directly.** Checkout handles the customer's account state within its own flow. New and returning customers sign in the same way, with their email and a one-time code, and a customer who is already signed in skips that step. If they already have the purchase, checkout shows its already-purchased experience. There is nothing to orchestrate around it — don't rebuild existing-purchase messaging, identity checks, or returning-customer routing on your own page.
 
 Both of these journeys are valid. Follow the one the app is built for:
 

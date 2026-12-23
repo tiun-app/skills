@@ -2,7 +2,14 @@
 
 Versions of the `tiun-sdk` skill. The version lives in `metadata.version` in [`skills/tiun-sdk/SKILL.md`](skills/tiun-sdk/SKILL.md).
 
-## 1.1.0 (unreleased)
+## 1.2.0 (2026-12-23)
+
+Covers `@tiun/sdk` 0.12.0 and `@tiun/react-native-sdk` 0.5.0.
+
+- **Checkout links:** when to use a hosted link instead of an integration, the rules for creating and editing one through the MCP, and how to deliver what was sold.
+- **Email-only login:** the one-time code is always sent to the user's email. SMS is gone, and checkout signs in new and returning customers the same way.
+
+## 1.1.0
 
 Covers `@tiun/sdk` 0.12.0 and `@tiun/react-native-sdk` 0.5.0.
 
