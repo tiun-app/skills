@@ -2,6 +2,12 @@
 
 Versions of the `tiun-sdk` skill. The version lives in `metadata.version` in [`skills/tiun-sdk/SKILL.md`](skills/tiun-sdk/SKILL.md).
 
+## 1.3.1
+
+Covers `@tiun/sdk` 0.12.0 and `@tiun/react-native-sdk` 0.5.0.
+
+- Agents can suggest a description and cover image for a new checkout link when they have enough context.
+
 ## 1.3.0
 
 Covers `@tiun/sdk` 0.12.0 and `@tiun/react-native-sdk` 0.5.0.
