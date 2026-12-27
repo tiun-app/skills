@@ -2,6 +2,12 @@
 
 Versions of the `tiun-sdk` skill. The version lives in `metadata.version` in [`skills/tiun-sdk/SKILL.md`](skills/tiun-sdk/SKILL.md).
 
+## 1.3.0
+
+Covers `@tiun/sdk` 0.12.0 and `@tiun/react-native-sdk` 0.5.0.
+
+- Agents can prepare sandbox through the MCP when a provider first needs it for development or a test checkout link.
+
 ## 1.2.0 (2026-12-23)
 
 Covers `@tiun/sdk` 0.12.0 and `@tiun/react-native-sdk` 0.5.0.

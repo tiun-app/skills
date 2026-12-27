@@ -58,15 +58,17 @@ tiun runs two independent environments. Each has:
 
 `localhost` is blocked in live. Local development needs `sandbox: true` plus a sandbox snippet ID. Production deploys use live (no `sandbox` flag, live snippet ID, `p-live-...` product IDs). In React Native, the same choice is made with `host` (`https://api-sandbox.tiun.live` for sandbox, omitted for live).
 
-Each environment also has its own **Settings → Environment setup** in the dashboard: a live domain (web) and/or an app scheme (apps). Sandbox works on `localhost` without any setup; hosted sites and apps need their domain or scheme registered in the environment they target.
+Sandbox allows `localhost` without domain registration. For hosted sites and apps, register the domain or app scheme under **Settings → Environment setup** in the target environment.
 
-Confirm with the user *which* environment you're wiring — if both exist, default to sandbox for new local-dev scaffolding and ask only when ambiguous.
+Choose the environment from the task. Ask only if it's unclear.
 
-### Subscription, MCP present
+### With MCP
 
-1. List providers → ask user to pick the environment row. The same `providerId` has one row per environment.
-2. List products for the chosen provider and environment → ask user to pick one or several plans. Suggest: "for several plans, I'll set up a `TIUN_PRODUCTS` map like `{ basic: 'p-live-basic', pro: 'p-live-pro' }`."
-3. Confirm sandbox or live; default to the sandbox row if both exist and the context is local dev.
+Group `get_providers` rows by `providerId`. Use a single provider implicitly. If there are several, ask which provider to use by name. For local development or testing, [prepare sandbox if needed](mcp.md#sandbox-and-live) before looking up products. Use the same environment for the snippet ID and `get_products`.
+
+- **Subscription** → ask which plans to use. For several plans, suggest a `TIUN_PRODUCTS` map.
+- **One-time** → ask which products to unlock. **Do not ask about plans.** If the catalog mixes one-time and subscription products, confirm which the user means. `pricingType: 'OneTime'` does not say whether **Repeat purchases** or **Limited access** is on. Read `oneTime.isRepeatable` and `oneTime.expiry` from `get_products`. For a repeatable product, ask which ID in the app is the `referenceId`, and whether the project has a backend that serves the content (check on the server) or should check in the browser with `tiun.checkProductAccess()` (`@tiun/sdk` 0.12.0+).
+- **Time-based** → use the snippet ID from the selected row.
 
 ### Subscription, no MCP
 
@@ -75,22 +77,11 @@ Confirm with the user *which* environment you're wiring — if both exist, defau
 3. For each plan: ask the `productId` and a label (e.g. `pro = p-live-pro`).
 4. Ask which environment (live or sandbox). The product-ID prefix is a strong hint — `p-test-...` ⇒ sandbox, `p-live-...` ⇒ live.
 
-### One-time, MCP present
-
-1. List providers → ask user to pick the environment row. The same `providerId` has one row per environment.
-2. List products for the chosen provider and environment → ask which product(s) to unlock. **Do not ask about plans.** If the catalog mixes one-time and subscription products, confirm which the user means. `pricingType: 'OneTime'` does not say whether **Repeat purchases** or **Limited access** is on. Read `oneTime.isRepeatable` and `oneTime.expiry` from `get_products`. For a repeatable product, ask which ID in the app is the `referenceId`, and whether the project has a backend that serves the content (check on the server) or should check in the browser with `tiun.checkProductAccess()` (`@tiun/sdk` 0.12.0+).
-3. Confirm sandbox or live; default to the sandbox row if both exist and the context is local dev.
-
 ### One-time, no MCP
 
 1. Ask for `snippetId` (from `my.tiun.business`).
 2. For each product: ask the `productId` and a label (e.g. `lifetime = p-live-lifetime`). Ask whether **Repeat purchases** or **Limited access** is on. For a repeatable product, ask which ID in the app is the `referenceId`, and whether the project has a backend that serves the content (check on the server) or should check in the browser with `tiun.checkProductAccess()` (`@tiun/sdk` 0.12.0+).
 3. Ask which environment (live or sandbox). The product-ID prefix is a strong hint — `p-test-...` ⇒ sandbox, `p-live-...` ⇒ live.
-
-### Time-based, MCP present
-
-1. List providers → ask user to pick the environment row (one row per environment, same `providerId`).
-2. Confirm sandbox or live.
 
 ### Time-based, no MCP
 

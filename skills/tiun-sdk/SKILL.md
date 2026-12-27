@@ -2,7 +2,7 @@
 name: tiun-sdk
 description: Use when integrating or debugging tiun — the web SDK (@tiun/sdk) or the React Native SDK (@tiun/react-native-sdk) — for authentication, subscription billing, one-time purchases (including repeatable purchases and limited access), hosted checkout links, webhooks, and time-based paywalls. Triggers on imports of `@tiun/sdk` or `@tiun/react-native-sdk`, calls like `tiun.init`, `tiun.checkout`, `tiun.login`, `tiun.start`, `tiun.listProducts`, `tiun.getProduct`, `tiun.listProductAccess`, `tiun.checkProductAccess`, `TiunProvider`, `useTiun`, `useTiunEvent`, or questions about tiun products, product catalogs, pricing, entitlements, access checks, one-time purchases, lifetime access, referenceId, repeat purchases, limited access, checkout links, payment links, webhooks, fixed fees, time-based sessions, checkout return deep links, or server-side verification.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # tiun SDK skill
@@ -43,16 +43,16 @@ Use a structured question primitive (e.g. `AskQuestion`) if your client supports
 
 **0b. Establish integration mode.** Subscription, one-time purchase, time-based, or a combination? See [references/discovery.md](references/discovery.md) for cues that map user language to each mode. **Do not infer mode from the account's inventory.** A provider with only one product type today may be planning another tomorrow.
 
-**0c. Gather identifiers.** Questions depend on mode and MCP availability. The MCP returns one row per environment for the same `providerId` — a sandbox row and a live row are the same provider.
+**0c. Gather identifiers.** With MCP, group `get_providers` rows by `providerId`. Local development needs sandbox even when only live is listed. If the sandbox row or snippet ID is missing, see [when to call `prepare_sandbox`](references/mcp.md#sandbox-and-live). Keep snippet and product IDs in the same environment.
 
-- Subscription, MCP present → list providers, ask user to pick the environment row; list products, ask user to pick one or several plans.
+- Subscription, MCP present → ask which plan or plans to use.
 - Subscription, no MCP → ask for `snippetId`; ask one product or several plans; for each, ask `productId` and label; confirm sandbox or live (the `p-test-...` / `p-live-...` prefix is a strong hint).
-- One-time, MCP present → list providers, ask user to pick the environment row; list products, ask user to pick the product(s) to unlock. Do not ask about plans. `pricingType: 'OneTime'` does not say whether **Repeat purchases** or **Limited access** is on. Read `oneTime.isRepeatable` and `oneTime.expiry` from `get_products`. For a repeatable product, ask which ID in the app is the `referenceId`.
+- One-time, MCP present → ask which products to unlock. Do not ask about plans. `pricingType: 'OneTime'` does not say whether **Repeat purchases** or **Limited access** is on. Read `oneTime.isRepeatable` and `oneTime.expiry` from `get_products`. For a repeatable product, ask which ID in the app is the `referenceId`.
 - One-time, no MCP → ask for `snippetId`; for each product, ask `productId` and label; ask whether Repeat purchases or Limited access is on; for a repeatable product, ask which ID in the app is the `referenceId`; confirm sandbox or live (prefix is a strong hint).
-- Time-based, MCP present → list providers, ask user to pick the environment row.
+- Time-based, MCP present → use the chosen environment's snippet ID.
 - Time-based, no MCP → ask for `snippetId`; confirm sandbox or live.
 
-When the MCP is present, ground questions in inventory ("you have a sandbox time-based product `p-test-xxx` — wire that up, or set up subscription products first?") rather than asking blind.
+With MCP, ground questions in that environment's `get_products` results.
 
 **0d. Identify what to gate.** Without this step the agent is generating boilerplate with no target. Ask:
 
