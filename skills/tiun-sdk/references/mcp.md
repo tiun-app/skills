@@ -6,7 +6,9 @@ The tiun MCP server (`https://mcp.tiun.business/`) gives agents access to the us
 
 ## What it can do
 
-**Read the account.** Which providers the user has. The same `providerId` appears once per environment, and each row has that environment's snippet ID and product catalog (every product's ID, pricing type and price). And the tax categories a product can be filed under, with guidance for choosing between them.
+**Read the account.** Use `get_providers` for providers and their environment-specific snippet IDs. Use `get_products` for the chosen environment's catalog. You can also look up tax categories.
+
+**[Prepare sandbox on demand](#sandbox-and-live).** Set up a provider's sandbox for development or testing.
 
 **Read analytics.** Payments, revenue, time-based sessions, and customers. Read-only. Results are in UTC.
 
@@ -76,7 +78,7 @@ On update, the access settings are replaced, so pass the current repeat and expi
 
 Use a checkout link when the user wants a URL to share instead of an integration. Do not generate SDK code for it. To sell inside their own site or app, use `tiun.checkout()`.
 
-Create links in **live** by default, since a link is meant to be shared. Use sandbox only when the user explicitly asks to test, and don't mention sandbox otherwise. Keep the link's environment for follow-ups.
+Create links in **live** by default. Only mention or use sandbox when the user explicitly asks to test. For test links, [prepare sandbox if needed](#sandbox-and-live) before checking the product. Keep the link's environment for follow-ups.
 
 1. **Check the product.** Create a link only when `supportsCheckoutLinks` is true in `get_products`. Time-based products and one-time products with **Repeat purchases** or **Limited access** don't support links. Offer an integration for those.
 2. **Reuse an existing link.** A product has one active link at a time. If `hasCheckoutLink` is true, find the link by `productId` with `isArchived: false` and give the user its `url`.
@@ -109,15 +111,17 @@ The MCP returns what *exists* in the user's account. It does **not** report what
 
 A single-type catalog is a reasonable **default to confirm**, not a decision: "I see only one-time products — wire that up, or set up subscriptions first?" A mixed catalog means ask open-ended.
 
-## Sandbox and live are two rows for the same provider
+## Sandbox and live
 
-`providerId` is the same in sandbox and live. Every other id (snippet ID, products, and the rest) differs per environment. Sandbox and live are isolated environments running in parallel, and both can be in use at once — sandbox for local testing and staging/test environments, live for production. The MCP returns one row per environment for that `providerId`.
+Live and sandbox share a `providerId`. Each has its own snippet ID and products. A provider may have only a live row until someone first uses sandbox.
+
+For sandbox work, check `get_providers` first. If sandbox appears in `unavailableEnvironments`, tell the user and retry `get_providers` later. If the server has no sandbox configured or the sandbox snippet is disabled (`snippetDisabled: true`), report that and stop. Skip setup in all these cases. Never fall back to live.
+
+If the chosen provider has a live row but lacks a sandbox row or sandbox `snippetId`, confirm setup unless the user already requested it. Call `prepare_sandbox` with the live row's `providerId`, then refresh `get_providers`. If the sandbox snippet ID is still missing, stop and tell the user.
 
 - Use the **sandbox row + sandbox snippet ID + `sandbox: true`** for local development (live is hard-blocked on `localhost`).
 - Use the **live row + live snippet ID** (no `sandbox` flag) for production deploys.
 - In React Native, the same pairing applies, but the environment is selected with `host` (`https://api-sandbox.tiun.live` for sandbox, omitted for live) — see [react-native.md](react-native.md).
-
-Ground discovery questions in inventory — e.g. "You have both a sandbox and a live environment set up. Should I use sandbox for local testing?" — rather than asking blind.
 
 ## Install
 
@@ -177,7 +181,7 @@ Needs Node installed; it opens a browser window to authenticate on first connect
 
 The user is prompted to authenticate against `my.tiun.business` if they haven't already. Subsequent calls reuse the session.
 
-When the user connects and authorizes the tiun MCP, they choose which providers the connection can access. Reading the account uses the Viewer role. Creating and editing products and checkout links uses the Admin role. If the provider they want is missing from `get_providers`, or a call says that provider was not selected, tell them to reconnect the tiun MCP and select it: "Please reconnect the tiun MCP and select the <name> provider so I can access it."
+The user chooses which providers the connection can access. Reading requires Viewer. Preparing sandbox and creating or editing products or checkout links require Admin and write access (`mcp:products.write`). Ask the user to reconnect and select a provider only if it is absent from all rows after a complete lookup or the MCP says it was not selected.
 
 Analytics uses the optional `mcp:analytics.read` scope, shown on the consent screen as "See your business analytics". If the user didn't allow it, tell them to reconnect the tiun MCP and add it.
 
